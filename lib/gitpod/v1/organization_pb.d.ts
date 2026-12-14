@@ -1,5 +1,5 @@
 import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import type { CodexOpenAIModel, CodexReasoningEffort, CodexServiceTier } from "./agent_pb";
+import type { CodexReasoningEffort, CodexServiceTier } from "./agent_pb";
 import type { CountRequest, CountResponse } from "./count_pb";
 import type { AdmissionLevel, KernelControlsAction, VetoFileBlockDevicesPolicy, VetoFilePathPolicy } from "./environment_pb";
 import type { LoginProviderKind } from "./login_provider_pb";
@@ -1841,7 +1841,7 @@ export declare const EditorVersionPolicySchema: GenMessage<EditorVersionPolicy>;
 export type CodexModelPolicy = Message<"gitpod.v1.CodexModelPolicy"> & {
     /**
      * model_states maps CodexOpenAIModel enum names to explicit policy states.
-     * Missing entries are treated as allowed.
+     * Models through GPT-6.1 Sol (enum values 1–13) default to allowed. Later models require explicit ALLOWED.
      *
      * @generated from field: map<string, gitpod.v1.CodexModelPolicyState> model_states = 1;
      */
@@ -1900,33 +1900,22 @@ export type AgentPolicy = Message<"gitpod.v1.AgentPolicy"> & {
      */
     maxSubagentsPerEnvironment: number;
     /**
-     * allowed_agent_ids contains the agent IDs users may select when the
-     * codex_rollout feature flag is enabled. Empty means all agents are allowed.
+     * allowed_agent_ids contains the agent IDs users may select. Empty means all
+     * agents are allowed.
      *
      * @generated from field: repeated string allowed_agent_ids = 7;
      */
     allowedAgentIds: string[];
     /**
-     * Deprecated: use codex_model_policy. This legacy allowlist cannot distinguish
-     * omitted from intentionally empty on update requests. Empty means all Codex
-     * models are allowed.
-     *
-     * @generated from field: repeated gitpod.v1.CodexOpenAIModel allowed_codex_models = 8 [deprecated = true];
-     * @deprecated
-     */
-    allowedCodexModels: CodexOpenAIModel[];
-    /**
      * allowed_codex_reasoning_efforts contains the Codex reasoning efforts users
-     * may select when the codex_rollout feature flag is enabled. Empty means all
-     * Codex reasoning efforts are allowed.
+     * may select. Empty means all Codex reasoning efforts are allowed.
      *
      * @generated from field: repeated gitpod.v1.CodexReasoningEffort allowed_codex_reasoning_efforts = 9;
      */
     allowedCodexReasoningEfforts: CodexReasoningEffort[];
     /**
      * allowed_codex_service_tiers contains the Codex service tiers users may
-     * select when the codex_rollout feature flag is enabled. Empty means all
-     * Codex service tiers are allowed.
+     * select. Empty means all Codex service tiers are allowed.
      *
      * @generated from field: repeated gitpod.v1.CodexServiceTier allowed_codex_service_tiers = 10;
      */
@@ -2357,33 +2346,22 @@ export type UpdateOrganizationPoliciesRequest_UpdateAgentPolicy = Message<"gitpo
      */
     maxSubagentsPerEnvironment?: number;
     /**
-     * allowed_agent_ids contains the agent IDs users may select when the
-     * codex_rollout feature flag is enabled. Empty means all agents are allowed.
+     * allowed_agent_ids contains the agent IDs users may select. Empty means all
+     * agents are allowed.
      *
      * @generated from field: repeated string allowed_agent_ids = 7;
      */
     allowedAgentIds: string[];
     /**
-     * Deprecated: use codex_model_policy. This legacy allowlist cannot distinguish
-     * omitted from intentionally empty on update requests. Empty means all Codex
-     * models are allowed.
-     *
-     * @generated from field: repeated gitpod.v1.CodexOpenAIModel allowed_codex_models = 8 [deprecated = true];
-     * @deprecated
-     */
-    allowedCodexModels: CodexOpenAIModel[];
-    /**
      * allowed_codex_reasoning_efforts contains the Codex reasoning efforts users
-     * may select when the codex_rollout feature flag is enabled. Empty means all
-     * Codex reasoning efforts are allowed.
+     * may select. Empty means all Codex reasoning efforts are allowed.
      *
      * @generated from field: repeated gitpod.v1.CodexReasoningEffort allowed_codex_reasoning_efforts = 9;
      */
     allowedCodexReasoningEfforts: CodexReasoningEffort[];
     /**
      * allowed_codex_service_tiers contains the Codex service tiers users may
-     * select when the codex_rollout feature flag is enabled. Empty means all
-     * Codex service tiers are allowed.
+     * select. Empty means all Codex service tiers are allowed.
      *
      * @generated from field: repeated gitpod.v1.CodexServiceTier allowed_codex_service_tiers = 10;
      */
@@ -3553,13 +3531,13 @@ export declare const ConversationSharingPolicySchema: GenEnum<ConversationSharin
  */
 export declare enum CodexModelPolicyState {
     /**
-     * Unspecified is treated as allowed.
+     * Unspecified uses the default for this model.
      *
      * @generated from enum value: CODEX_MODEL_POLICY_STATE_UNSPECIFIED = 0;
      */
     UNSPECIFIED = 0,
     /**
-     * Explicitly allowed. Equivalent to omitting the model from the policy.
+     * Explicitly allowed by the organization, subject to model availability.
      *
      * @generated from enum value: CODEX_MODEL_POLICY_STATE_ALLOWED = 1;
      */

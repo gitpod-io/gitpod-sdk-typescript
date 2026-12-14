@@ -175,11 +175,7 @@ export declare enum Principal {
     /**
      * @generated from enum value: PRINCIPAL_SERVICE_ACCOUNT = 5;
      */
-    SERVICE_ACCOUNT = 5,
-    /**
-     * @generated from enum value: PRINCIPAL_RUNNER_MANAGER = 6;
-     */
-    RUNNER_MANAGER = 6
+    SERVICE_ACCOUNT = 5
 }
 /**
  * Describes the enum gitpod.v1.Principal.

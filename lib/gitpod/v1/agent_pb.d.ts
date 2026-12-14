@@ -3689,7 +3689,35 @@ export declare enum CodexOpenAIModel {
     /**
      * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_5_6_LUNA = 9;
      */
-    CODEX_OPEN_AI_MODEL_GPT_5_6_LUNA = 9
+    CODEX_OPEN_AI_MODEL_GPT_5_6_LUNA = 9,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_ASTRA = 10;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_ASTRA = 10,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_SOL = 11;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_SOL = 11,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_LUNA = 12;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_LUNA = 12,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_1_SOL = 13;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_1_SOL = 13,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_1_TERRA = 14;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_1_TERRA = 14,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_2_SOL = 15;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_2_SOL = 15,
+    /**
+     * @generated from enum value: CODEX_OPEN_AI_MODEL_GPT_6_2_ASTRA = 16;
+     */
+    CODEX_OPEN_AI_MODEL_GPT_6_2_ASTRA = 16
 }
 /**
  * Describes the enum gitpod.v1.CodexOpenAIModel.

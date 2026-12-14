@@ -34,7 +34,10 @@ export type CreateWorkflowRequest = Message<"gitpod.v1.CreateWorkflowRequest"> &
      */
     action?: WorkflowAction;
     /**
-     * @generated from field: gitpod.v1.WorkflowAction report = 5;
+     * Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+     *
+     * @generated from field: gitpod.v1.WorkflowAction report = 5 [deprecated = true];
+     * @deprecated
      */
     report?: WorkflowAction;
     /**
@@ -135,7 +138,10 @@ export type UpdateWorkflowRequest = Message<"gitpod.v1.UpdateWorkflowRequest"> &
      */
     action?: WorkflowAction;
     /**
-     * @generated from field: optional gitpod.v1.WorkflowAction report = 6;
+     * Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+     *
+     * @generated from field: optional gitpod.v1.WorkflowAction report = 6 [deprecated = true];
+     * @deprecated
      */
     report?: WorkflowAction;
     /**
@@ -822,7 +828,10 @@ export type Workflow_Spec = Message<"gitpod.v1.Workflow.Spec"> & {
      */
     action?: WorkflowAction;
     /**
-     * @generated from field: gitpod.v1.WorkflowAction report = 5;
+     * Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+     *
+     * @generated from field: gitpod.v1.WorkflowAction report = 5 [deprecated = true];
+     * @deprecated
      */
     report?: WorkflowAction;
     /**
@@ -1666,7 +1675,10 @@ export type WorkflowExecution_Spec = Message<"gitpod.v1.WorkflowExecution.Spec">
      */
     action?: WorkflowAction;
     /**
-     * @generated from field: gitpod.v1.WorkflowAction report = 5;
+     * Deprecated: Top-level report actions are not executed. Use report steps in action instead.
+     *
+     * @generated from field: gitpod.v1.WorkflowAction report = 5 [deprecated = true];
+     * @deprecated
      */
     report?: WorkflowAction;
 };

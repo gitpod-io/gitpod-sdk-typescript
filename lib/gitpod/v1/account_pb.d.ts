@@ -1,6 +1,7 @@
 import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
 import type { OrganizationRole, OrganizationTier } from "./organization_pb";
 import type { PaginationRequest, PaginationResponse } from "./pagination_pb";
+import type { ServiceAccountToken } from "./service_account_pb";
 import type { Timestamp } from "@bufbuild/protobuf/wkt";
 import type { Message } from "@bufbuild/protobuf";
 /**
@@ -458,6 +459,12 @@ export type BlockAccountResponse = Message<"gitpod.v1.BlockAccountResponse"> & {
      * @generated from field: int32 subscriptions_cancelled = 2;
      */
     subscriptionsCancelled: number;
+    /**
+     * disabled_service_account_tokens contains the service account tokens disabled by this block.
+     *
+     * @generated from field: repeated gitpod.v1.ServiceAccountToken disabled_service_account_tokens = 3;
+     */
+    disabledServiceAccountTokens: ServiceAccountToken[];
 };
 /**
  * Describes the message gitpod.v1.BlockAccountResponse.
@@ -660,6 +667,7 @@ export declare const AccountService: GenService<{
      *
      * When an account is blocked:
      * - All API requests return 403 PERMISSION_DENIED
+     * - Service account tokens created by the account are disabled
      * - All running environments are stopped
      * - All active subscriptions are cancelled
      *

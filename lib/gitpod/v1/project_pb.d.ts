@@ -52,6 +52,14 @@ export type CreateProjectRequest = Message<"gitpod.v1.CreateProjectRequest"> & {
      * @generated from field: gitpod.v1.ProjectPrebuildConfiguration prebuild_configuration = 7;
      */
     prebuildConfiguration?: ProjectPrebuildConfiguration;
+    /**
+     * annotations are key-value pairs attached to the project metadata.
+     *
+     * @generated from field: map<string, string> annotations = 9;
+     */
+    annotations: {
+        [key: string]: string;
+    };
 };
 /**
  * Describes the message gitpod.v1.CreateProjectRequest.
@@ -278,6 +286,14 @@ export type CreateProjectFromEnvironmentRequest = Message<"gitpod.v1.CreateProje
      * @generated from field: string environment_id = 2;
      */
     environmentId: string;
+    /**
+     * annotations are key-value pairs attached to the project metadata.
+     *
+     * @generated from field: map<string, string> annotations = 3;
+     */
+    annotations: {
+        [key: string]: string;
+    };
 };
 /**
  * Describes the message gitpod.v1.CreateProjectFromEnvironmentRequest.
@@ -483,6 +499,15 @@ export type ListProjectsRequest_Filter = Message<"gitpod.v1.ListProjectsRequest.
      * @generated from field: repeated string creator_ids = 6;
      */
     creatorIds: string[];
+    /**
+     * annotations filters by exact key-value pairs. Only projects containing
+     * all specified annotations are returned. Additional annotations are allowed.
+     *
+     * @generated from field: map<string, string> annotations = 7;
+     */
+    annotations: {
+        [key: string]: string;
+    };
 };
 /**
  * Describes the message gitpod.v1.ListProjectsRequest.Filter.
@@ -989,6 +1014,14 @@ export type ProjectMetadata = Message<"gitpod.v1.ProjectMetadata"> & {
      * @generated from field: google.protobuf.Timestamp updated_at = 5;
      */
     updatedAt?: Timestamp;
+    /**
+     * annotations are key-value pairs attached to the project metadata.
+     *
+     * @generated from field: map<string, string> annotations = 6;
+     */
+    annotations: {
+        [key: string]: string;
+    };
 };
 /**
  * Describes the message gitpod.v1.ProjectMetadata.
@@ -1427,6 +1460,17 @@ export declare const ProjectService: GenService<{
      *   ```yaml
      *   pagination:
      *     pageSize: 20
+     *   ```
+     *
+     * - List projects with matching annotations:
+     *
+     *   Retrieves projects that contain every specified annotation key-value pair.
+     *
+     *   ```yaml
+     *   filter:
+     *     annotations:
+     *       example.com/source: "automation"
+     *       example.com/purpose: "review"
      *   ```
      *
      * @generated from rpc gitpod.v1.ProjectService.ListProjects

@@ -266,6 +266,14 @@ export type UpdateRunnerRequest_RunnerConfiguration = Message<"gitpod.v1.UpdateR
      * @generated from field: optional bool continuous_profiling = 8;
      */
     continuousProfiling?: boolean;
+    /**
+     * warm_compute_enabled controls the runner's use of dynamically scaled instance and disk pools to reduce
+     * environment startup times. Omitting this field leaves the runner's stored preference unchanged.
+     * The preference only takes effect for supported runners when warm compute is available to the organization.
+     *
+     * @generated from field: optional bool warm_compute_enabled = 9;
+     */
+    warmComputeEnabled?: boolean;
 };
 /**
  * Describes the message gitpod.v1.UpdateRunnerRequest.RunnerConfiguration.
@@ -1325,6 +1333,15 @@ export type RunnerConfiguration = Message<"gitpod.v1.RunnerConfiguration"> & {
      * @generated from field: bool continuous_profiling = 9;
      */
     continuousProfiling: boolean;
+    /**
+     * warm_compute_enabled controls the runner's use of dynamically scaled instance and disk pools to reduce
+     * environment startup times. When creating an AWS EC2 or GCP runner, omitting this field defaults the stored
+     * preference to enabled. For other providers, omission defaults the stored preference to disabled.
+     * The preference only takes effect for supported runners when warm compute is available to the organization.
+     *
+     * @generated from field: optional bool warm_compute_enabled = 10;
+     */
+    warmComputeEnabled?: boolean;
 };
 /**
  * Describes the message gitpod.v1.RunnerConfiguration.
@@ -2221,29 +2238,14 @@ export declare const RunnerService: GenService<{
         output: typeof CheckAuthenticationForHostResponseSchema;
     };
     /**
-     * Checks if a principal has read access to a repository.
+     * Deprecated: This RPC has never been implemented and returns UNIMPLEMENTED.
      *
-     * Use this method to:
-     * - Validate repository access before workflow execution
-     * - Verify executor credentials for automation bindings
-     *
-     * Returns:
-     * - has_access: true if the principal can read the repository
-     * - FAILED_PRECONDITION if authentication is required
-     * - INVALID_ARGUMENT if the repository URL is invalid
-     *
-     * ### Examples
-     *
-     * - Check access:
-     *
-     *   Verifies read access to a repository.
-     *
-     *   ```yaml
-     *   runnerId: "d2c94c27-3b76-4a42-b88c-95a85e392c68"
-     *   repositoryUrl: "https://github.com/org/repo"
-     *   ```
+     * To check repository access, call RunnerService.ParseContextURL with the
+     * same runner ID and pass the repository URL as context_url. It returns
+     * the parsed context on success or an RPC error on failure.
      *
      * @generated from rpc gitpod.v1.RunnerService.CheckRepositoryAccess
+     * @deprecated
      */
     checkRepositoryAccess: {
         methodKind: "unary";

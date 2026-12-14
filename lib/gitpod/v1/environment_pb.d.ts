@@ -220,6 +220,15 @@ export type ListEnvironmentsRequest_Filter = Message<"gitpod.v1.ListEnvironments
      * @generated from field: repeated string session_ids = 12;
      */
     sessionIds: string[];
+    /**
+     * annotations filters by exact key-value pairs. Only environments containing
+     * all specified annotations are returned. Additional annotations are allowed.
+     *
+     * @generated from field: map<string, string> annotations = 14;
+     */
+    annotations: {
+        [key: string]: string;
+    };
 };
 /**
  * Describes the message gitpod.v1.ListEnvironmentsRequest.Filter.
@@ -3210,6 +3219,17 @@ export declare const EnvironmentService: GenService<{
      *   ```yaml
      *   filter:
      *     statusPhases: ["ENVIRONMENT_PHASE_STOPPED", "ENVIRONMENT_PHASE_DELETED"]
+     *   ```
+     *
+     * - List environments with matching annotations:
+     *
+     *   Retrieves environments that contain every specified annotation key-value pair.
+     *
+     *   ```yaml
+     *   filter:
+     *     annotations:
+     *       example.com/source: "automation"
+     *       example.com/purpose: "review"
      *   ```
      *
      * @generated from rpc gitpod.v1.EnvironmentService.ListEnvironments
